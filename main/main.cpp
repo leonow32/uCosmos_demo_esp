@@ -138,7 +138,6 @@ extern "C" void app_main(void) {
 	uCosmos_scheduler();
 
 	LOGW("End of main()");
-	
 }
 
 extern "C" void esp_task_wdt_isr_user_handler(void) {

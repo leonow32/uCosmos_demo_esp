@@ -1,0 +1,1 @@
+python -m esptool --chip esp32s3 -b 2000000 write-flash 0x0 build\bootloader\bootloader.bin 0x8000 build\partition_table\partition-table.bin 0x10000 build\uCosmos_demo.bin
