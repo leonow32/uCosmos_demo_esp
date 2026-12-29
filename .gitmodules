@@ -1,32 +1,32 @@
-[submodule "uCosmos"]
-	path = uCosmos
+[submodule "main/uCosmos"]
+	path = main/uCosmos
 	url = git@github.com:leonow32/uCosmos.git
 	branch = 5.6.0
-[submodule "crc"]
-	path = crc
+[submodule "main/crc"]
+	path = main/crc
 	url = git@github.com:leonow32/crc.git
 	branch = main
-[submodule "cipher_sbox"]
-	path = cipher_sbox
+[submodule "main/cipher_sbox"]
+	path = main/cipher_sbox
 	url = git@github.com:leonow32/cipher_sbox.git
 	branch = main
-[submodule "cipher_aes128"]
-	path = cipher_aes128
+[submodule "main/cipher_aes128"]
+	path = main/cipher_aes128
 	url = git@github.com:leonow32/cipher_aes128.git
 	branch = main
-[submodule "tools_rp"]
-	path = tools_rp
+[submodule "main/tools_rp"]
+	path = main/tools_rp
 	url = git@github.com:leonow32/tools_rp.git
 	branch = main
-[submodule "tools_esp32"]
-	path = tools_esp32
+[submodule "main/tools_esp32"]
+	path = main/tools_esp32
 	url = git@github.com:leonow32/tools_esp32.git
 	branch = main
-[submodule "filter_iir"]
-	path = filter_iir
+[submodule "main/filter_iir"]
+	path = main/filter_iir
 	url = https://github.com/leonow32/filter_iir.git
 	branch = main
-[submodule "player"]
-	path = player
+[submodule "main/player"]
+	path = main/player
 	url = https://github.com/leonow32/player.git
 	branch = main

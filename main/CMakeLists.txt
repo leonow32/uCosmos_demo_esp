@@ -6,29 +6,33 @@ idf_component_register(
 	SRCS 
 		"main.cpp"
 
-		# "cipher_aes128/aes128_cbc.cpp"
-		# "cipher_aes128/aes128_cbc_soft.cpp"
-		# "cipher_aes128/aes128_ecb.cpp"
-		# "cipher_aes128/aes128_ecb_soft.cpp"
-		# "cipher_aes128/aes128_demo.cpp"
+		"cipher_aes128/aes128_cbc_esp32.cpp"
+		"cipher_aes128/aes128_cbc_soft.cpp"
+		"cipher_aes128/aes128_ecb_esp32.cpp"
+		"cipher_aes128/aes128_ecb_soft.cpp"
+		"cipher_aes128/aes128_demo.cpp"
 
+		"cipher_sbox/sbox.cpp"
+		"cipher_sbox/sbox_demo.cpp"
 
-		# "cipher_sbox/sbox.cpp"
-		# "cipher_sbox/sbox_demo.cpp"
+		"crc/crc.cpp"
+		"crc/crc_demo.cpp"
 
-
-		# "crc/crc.cpp"
-		# "crc/crc_demo.cpp"
-
+		"filter_iir/iir_demo.cpp"
 		
+		"player/player.cpp"
+		"player/player_demo.cpp"
+		"_config/player_melodies.cpp"
 
-		# "filter_iir/iir.cpp"
-		# "filter_iir/iir_demo.cpp"
-		
+		"tools_esp32/tools_esp32.cpp"
 
+		"tools_rp/tools_rp.cpp"
 		
-		# "uCosmos/uCosmos.cpp"
-		# "uCosmos/uCosmos_commands.cpp"
+		"uCosmos/commands.cpp"
+		"uCosmos/console.cpp"
+		"uCosmos/hal.cpp"
+		"uCosmos/task.cpp"
+		"uCosmos/uCosmos.cpp"
 
 	INCLUDE_DIRS        # optional, add here public include directories
 		"."

@@ -1,23 +1,146 @@
-static const char *TAG = "main";
-#define LOG_LOCAL_LEVEL ESP_LOG_VERBOSE
+#include "_config/_config.h"
+#include "uCosmos/uCosmos.h"
+// #include "esp_log.h"
+// #include "esp_app_desc.h"
 
-// ========================================
-// ESP Includes
-// ========================================
+#if COMPONENT_CIPHER_AES128
+	#include "cipher_aes128/aes128_cbc_soft.h"
+	#include "cipher_aes128/aes128_ecb_soft.h"
+#endif
 
-#include <stdio.h>
+#if COMPONENT_CIPHER_SBOX
+	#include "cipher_sbox/sbox.h"
+#endif
 
+#if COMPONENT_CRC
+	#include "crc/crc.h"
+#endif
+
+#if COMPONENT_PLAYER
+	#include "player/player.h"
+#endif
+
+#if COMPONENT_TOOLS_RP
+	#include "tools_rp/tools_rp.h"
+#endif
+
+#define GENERATE_SLEEP_TASK(name)    \
+	void name(run_mode_t run_mode) { \
+		if(run_mode == os_run)       \
+			hal_sleep(1);            \
+		else if(run_mode == os_id)   \
+			task_name = __func__;    \
+	}                                \
+
+GENERATE_SLEEP_TASK(sleep_1ms_task);
+GENERATE_SLEEP_TASK(sleep_2ms_task);
+GENERATE_SLEEP_TASK(sleep_5ms_task);
+GENERATE_SLEEP_TASK(sleep_10ms_task);
+GENERATE_SLEEP_TASK(sleep_20ms_task);
+GENERATE_SLEEP_TASK(sleep_50ms_task);
+GENERATE_SLEEP_TASK(sleep_100ms_task);
+GENERATE_SLEEP_TASK(sleep_200ms_task);
+GENERATE_SLEEP_TASK(sleep_500ms_task);
+
+void hello_task(run_mode_t run_mode) {
+    static int counter = 0;
+    
+    if(run_mode == os_run) {
+        if(counter < 5) {
+            LOGW("Hello %d", counter++);
+        }
+        else {
+            task_remove(hello_task);
+        }
+    }
+    else if(run_mode == os_constructor) {
+        LOGW("Hello task constructor");
+        counter = 0;
+    }
+    else if(run_mode == os_destructor) {
+        LOGW("Hello task destructor");
+    }
+    else if(run_mode == os_id) {
+        task_name = __func__;
+    }
+}
+
+void clock_task(run_mode_t run_mode) {
+	if(run_mode == os_run) {
+		hal_sleep(1);
+	}
+	else if(run_mode == os_id) {
+        task_name = __func__;
+    }
+}
+
+void display_task(run_mode_t run_mode) {
+	if(run_mode == os_run) {
+		hal_sleep(3);
+	}
+	else if(run_mode == os_id) {
+        task_name = __func__;
+    }
+}
+
+void sensor_task(run_mode_t run_mode) {
+	if(run_mode == os_run) {
+		hal_sleep(50);
+	}
+	else if(run_mode == os_id) {
+        task_name = __func__;
+    }
+}
 
 extern "C" void app_main(void) {
 	// const esp_app_desc_t * app_desc = esp_app_get_description();
-	// ESP_LOGW(TAG, "Product: %s", app_desc->project_name);
-	// ESP_LOGW(TAG, "Version: %s", app_desc->version);
+	// LOGW("Product: %s", app_desc->project_name);
+	// LOGW("Version: %s", app_desc->version);
 
 	printf("Hello world\n");
+
+		uCosmos_init();
+
+	#if COMPONENT_PLAYER
+		player::init();
+	#endif
+
+	// LOGE("Error (red)");
+	// LOGW("Warning (yellow)");
+	// LOGI("Information (green)");
+	// LOGD("Debug (white)");
+
+	// task_add(sleep_1ms_task,   1000);
+	// task_add(sleep_2ms_task,   500);
+	// task_add(sleep_5ms_task,   200);
+	// task_add(sleep_10ms_task,  100);
+	// task_add(sleep_20ms_task,  50);
+	// task_add(sleep_50ms_task,  20);
+	// task_add(sleep_100ms_task, 10);
+	// task_add(sleep_200ms_task, 5);
+	// task_add(sleep_500ms_task, 2);
+
+	task_add(hello_task, 1000);
+	// task_add(clock_task, 10000);
+	// task_add(display_task, 20);
+	// task_add(sensor_task, 100);
+
+	// ExecutionTimer timer1 = ExecutionTimer();
+	// sleep_ms(10);
+	// timer1.end();
+	// uint64_t result = timer1.get();
+	// printf("Execution timer: %llu ms\n", result / 1000);
+
+	// ExecutionTimer timer2 = ExecutionTimer();
+	// sleep_ms(10);
+	// timer2.print("Execution timer");
+
+	uCosmos_scheduler();
+
+	LOGW("End of main()");
 	
 }
 
 extern "C" void esp_task_wdt_isr_user_handler(void) {
-	printf("esp_task_wdt_isr_user_handler\n");
-	// ESP_LOGW(TAG, "esp_task_wdt_isr_user_handler");
+	LOGW("esp_task_wdt_isr_user_handler");
 }
