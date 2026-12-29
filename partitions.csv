@@ -1,0 +1,9 @@
+# ESP-IDF Partition Table
+# Name,             Type,   SubType,    Offset,     Size,       Flags
+# bootloader,       ,       ,           0x000000,   ,           ,
+# partition_table,  ,       ,           0x008000,   0x1000,     ,
+  nvs,              data,   nvs,        0x009000,   0x6000,     ,
+  phy_init,         data,   phy,        0x00f000,   0x1000,     ,
+  factory,          app,    factory,    0x010000,   8323072,    ,        #  8 MB Flash size
+# factory,          app,    factory,    0x010000,   16711680,   ,        # 16 MB Flash size
+# storage,          data,   spiffs,     0x610000,   500k,       ,

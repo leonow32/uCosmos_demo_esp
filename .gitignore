@@ -1,0 +1,18 @@
+# ESP-IDF
+build/
+sdkconfig.old
+
+# VS Code
+.vscode
+
+# Component folder
+components/*
+!components/readme.txt
+managed_components/*
+!managed_components/readme.txt
+
+# Python cache
+*.pyc
+
+# Microsoft Office temporary file
+*~$*
