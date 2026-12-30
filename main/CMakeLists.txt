@@ -24,6 +24,9 @@ idf_component_register(
 		"player/player_demo.cpp"
 		"_config/player_melodies.cpp"
 
+		"storage/storage.cpp"
+		"storage/storage_demo.cpp"
+
 		"tools_esp32/tools_esp32.cpp"
 
 		"tools_rp/tools_rp.cpp"
@@ -40,6 +43,16 @@ idf_component_register(
 	PRIV_INCLUDE_DIRS   # optional, add here private include directories
 	REQUIRES            # optional, list the public requirements (component names)
 	PRIV_REQUIRES       # optional, list the private requirements
+		# esp_driver_ledc
+		# esp_driver_uart
+		# esp_hw_support
+		# esp_system
+		# esp_timer
+		# freertos
+		# heap
+		# log
+		# mbedtls
+		# nvs_flash
 )
 
 # spiffs_create_partition_image(storage ../storage FLASH_IN_PROJECT)

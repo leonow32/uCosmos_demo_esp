@@ -20,6 +20,10 @@
 	#include "player/player.h"
 #endif
 
+#if COMPONENT_STORAGE
+	#include "storage/storage.h"
+#endif
+
 #if COMPONENT_TOOLS_RP
 	#include "tools_rp/tools_rp.h"
 #endif
@@ -97,12 +101,14 @@ extern "C" void app_main(void) {
 	// LOGW("Product: %s", app_desc->project_name);
 	// LOGW("Version: %s", app_desc->version);
 
-	printf("Hello world\n");
-
-		uCosmos_init();
+	uCosmos_init();
 
 	#if COMPONENT_PLAYER
 		player::init();
+	#endif
+
+	#if COMPONENT_STORAGE
+		storage::init();
 	#endif
 
 	// LOGE("Error (red)");
